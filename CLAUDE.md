@@ -74,7 +74,7 @@ Ship each completed change through this workflow unless the user asks to hold it
    Read their code before going on. If they added a helper, component or fix that this branch also wrote, delete ours and use theirs.
 3. Check the whole diff (`git diff origin/main`) for code that duplicates anything already in the codebase. Reuse the existing helper instead (DRY).
 4. Push (`git push --force-with-lease` after a rebase), open a PR to `main` (`gh pr create --base main`), then review it with `/ponytail-review`. Fix everything it finds, push, and review again until it finds nothing. Reviewing last means the reviewed code is the merged code.
-5. Wait for CI (`.github/workflows/ci.yml`, runs `npm run check`) to go green: `gh pr checks N --watch --fail-fast`. Just before merging, `git fetch`: if `main` moved again, go back to step 2. Then squash-merge (`gh pr merge N --squash --delete-branch`).
+5. Wait for CI (`.github/workflows/ci.yml`, runs `npm run check`) to go green. Wait with the host's PR tools when it has them (in T3: `watch_pull_request`, never `gh --watch` or a sleep loop); `gh pr checks N` reads the current state once. Just before merging, `git fetch`: if `main` moved again, go back to step 2. Then squash-merge (`gh pr merge N --squash --delete-branch`).
 6. Tag the PR's own merge commit and publish the release. Don't check out `main` (another worktree may hold it) and don't tag `origin/main` (another thread may have merged after you):
 
    ```bash
@@ -89,7 +89,8 @@ Ship each completed change through this workflow unless the user asks to hold it
    ```bash
    sha="$(gh pr view N --json mergeCommit -q .mergeCommit.oid)"
    gh api "repos/Cyberoiide/blogus/commits/$sha/check-runs" --jq '.check_runs[] | "\(.name): \(.status) \(.conclusion)"'
+   gh api "repos/Cyberoiide/blogus/commits/$sha/status" --jq '.statuses[] | "\(.context): \(.state)"'
    curl -s -o /dev/null -w '%{http_code}\n' https://blogus.clement-bosle-dev.workers.dev/   # must be 200
    ```
 
-   The Workers Builds check must end `completed success`; if it has not appeared yet, wait 10 s and retry. Then open the changed page on the live site and confirm the change is there. If the build failed, read its log in the Cloudflare dashboard (Workers › blogus › Deployments), fix it in a new PR, and ship that.
+   The Workers Builds entry (a check run or a commit status) must end `completed success` or `success`; if it has not appeared yet, wait 10 s and retry. Then open the changed page on the live site and confirm the change is there. If the build failed, read its log in the Cloudflare dashboard (Workers › blogus › Deployments), fix it in a new PR, and ship that.
