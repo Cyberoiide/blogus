@@ -1,0 +1,26 @@
+---
+// Sticky top bar: your name (home link) on the left, NAV links in the middle, day/night toggle on the right.
+import { NAV, SITE_TITLE } from "../consts";
+
+const path = Astro.url.pathname;
+// /writings/dev/ and /posts/foo/ both light up "Writings"
+const isCurrent = (href: string) =>
+	path.startsWith(href) || (href === "/writings/" && path.startsWith("/posts/"));
+---
+
+<nav class="nav">
+	<a class="nav-home" href="/">{SITE_TITLE}</a>
+	<div class="nav-links">
+		{
+			NAV.map(({ label, href }) => (
+				<a href={href} aria-current={isCurrent(href) ? "page" : undefined}>
+					{label}
+				</a>
+			))
+		}
+	</div>
+	<!-- click handler and saved choice: see the script in BaseHead.astro -->
+	<button class="theme-toggle" type="button" aria-label="Switch between day and night theme">
+		<span class="night">Night</span><span class="day">Day</span>
+	</button>
+</nav>

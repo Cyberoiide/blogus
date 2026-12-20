@@ -1,0 +1,27 @@
+---
+// A single post: one centred reading column, like a MacWrite page.
+import Base from "./Base.astro";
+import FormattedDate from "../components/FormattedDate.astro";
+import { SECTIONS } from "../consts";
+import type { Post } from "../lib/posts";
+
+type Props = Post["data"];
+
+const { title, description, pubDate, updatedDate, section, heroImage, heroAlt } = Astro.props;
+---
+
+<Base {title} {description} image={heroImage}>
+	<article class="column">
+		<h1 class="title">{title}</h1>
+		<p class="meta byline">
+			<FormattedDate date={pubDate} long /> · <a href={`/writings/${section}/`}>{SECTIONS[section]}</a>
+			{updatedDate && <> · updated <FormattedDate date={updatedDate} /></>}
+		</p>
+		{heroImage && <img class="photo" src={heroImage} alt={heroAlt} />}
+		<div class="prose">
+			<slot />
+		</div>
+		<hr />
+		<a class="more" href="/writings/">All posts…</a>
+	</article>
+</Base>
