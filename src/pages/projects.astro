@@ -1,0 +1,33 @@
+---
+// Lists src/content/projects/*.md. Each file's body is shown under its title.
+import { getCollection, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const rendered = await Promise.all(projects.map(async (project) => ({ project, ...(await render(project)) })));
+---
+
+<Base title="Projects" description="Things I build.">
+	<section class="column">
+		<header class="masthead">
+			<h1 class="name">Projects</h1>
+			<p class="text"><i>Things I build, at work and on the side.</i></p>
+		</header>
+		<ul class="posts">
+			{
+				rendered.map(({ project, Content }) => (
+					<li class="project">
+						<h2 class="post-title">
+							{project.data.url ? <a href={project.data.url}>{project.data.title}</a> : project.data.title}
+						</h2>
+						<p class="meta">{project.data.role} · {project.data.period}</p>
+						<p class="text">{project.data.description}</p>
+						<div class="prose">
+							<Content />
+						</div>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+</Base>
