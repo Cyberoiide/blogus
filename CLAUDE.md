@@ -1,6 +1,6 @@
 # Blogus
 
-Personal blog built with Astro 5 and deployed as a static site on Cloudflare Workers. Started from the Cloudflare Astro blog starter; the demo posts and "Astro Blog" title in `src/consts.ts` are still starter content.
+Clément Bosle's personal blog, built with Astro 5 and deployed as a static site on Cloudflare Workers. Look: one font everywhere (Tinos, the plain browser-default Times look), black-on-white 1 px rules, plain photos, a day/night toggle. The owner edits it by hand; `README.md` is his editing guide, so keep it true when you change structure.
 
 ## Every change
 
@@ -20,14 +20,20 @@ No test suite or linter. Node >= 22.
 
 ## Layout
 
-- `src/content/blog/`: posts, `.md` or `.mdx`. The file name is the URL slug (`foo.md` -> `/blog/foo/`).
-- `src/content.config.ts`: `blog` collection and its frontmatter schema
-- `src/pages/`: routes. `blog/[...slug].astro` renders a post, `blog/index.astro` lists posts, `rss.xml.js` builds the feed.
-- `src/layouts/BlogPost.astro`: post layout
-- `src/components/`: shared header, footer, `<head>`, date formatting
-- `src/consts.ts`: `SITE_TITLE`, `SITE_DESCRIPTION`
-- `public/`: static files served from `/` (images, fonts, favicon)
-- `astro.config.mjs`: MDX, sitemap, Cloudflare adapter. `site` is still `https://example.com`; set it before deploying, since canonical URLs, RSS and the sitemap use it.
+- `src/consts.ts`: `SITE_TITLE`, `SITE_DESCRIPTION`, `NAV` (top bar links), `SECTIONS` (post sections; keys are the allowed `section:` values), `LINKS` (about blurb + footer)
+- `src/content.config.ts`: `blog` and `projects` collections and their schemas
+- `src/content/blog/`: posts, `.md` or `.mdx`. The file name is the URL slug (`foo.md` -> `/posts/foo/`).
+- `src/content/projects/`: one file per project on `/projects/`
+- `src/lib/posts.ts`: `getPosts()`, published posts newest first (drafts only in dev). Use it, not `getCollection("blog")`.
+- `src/pages/`: `index.astro` home, `writings/[...section].astro` makes `/writings/` and `/writings/<section>/`, `posts/[...slug].astro` one page per post, `projects.astro`, `about.md` (Markdown page with `layout:`), `rss.xml.js`
+- `src/layouts/`: `Base.astro` (head, nav, footer), `Post.astro` (reading column), `Page.astro` (Markdown pages)
+- `src/components/`: `Nav`, `Footer`, `BaseHead`, `PostItem`, `SectionFilter`, `FormattedDate`
+- Day/night theme: an inline script in `BaseHead.astro` sets `data-theme` on `<html>` before paint (saved toggle choice in `localStorage`, else the system setting); the nav button flips it. Colours are only `--ink` and `--paper`, swapped under `:root[data-theme="dark"]`.
+- `src/styles/global.css`: all styling. One font, Tinos (`--font`, self-hosted in `public/fonts/` with italic, bold, bold italic): a metric clone of Times New Roman, shipped so every OS renders the same letters (bare `serif` differs per OS). Type classes: `.text` body, `.meta` dates, `.label` small caps labels, `.name` big name, `.more` "All posts…" links. Keep it one font: the owner asked for that.
+- `scripts/retro-image.mjs` (`npm run retro -- <img> [width]`): optional 8-bit Mac palette + Floyd-Steinberg, writes `public/images/<name>-8bit.png` (300 px = the 600 px post column at 2x). `-8bit` in a filename turns on `image-rendering: pixelated`; other photos are plain JPGs.
+- `photos/`: original photos (not published). `public/`: static files (`images/`, `fonts/`, favicon).
+- `concepts/`: the design mockups this look came from (local only, gitignored)
+- `astro.config.mjs`: MDX, sitemap, Cloudflare adapter, `site` = the workers.dev URL, syntax highlighting off (1-bit code blocks)
 - `wrangler.json`: Worker config; serves `./dist` as static assets
 
 ## Adding a post
@@ -39,15 +45,15 @@ Create `src/content/blog/<slug>.md`:
 title: "Post title"
 description: "One-line summary"
 pubDate: "2026-12-06"
-heroImage: "/my-image.jpg"
+section: devops
 ---
 
 Post body in Markdown.
 ```
 
-- Required: `title`, `description`, `pubDate`
-- Optional: `updatedDate`, `heroImage` (a path under `public/`)
-- Dates are coerced with `z.coerce.date()`, so `"2026-12-06"` and `"Jul 08 2022"` both work.
+- Required: `title`, `description`, `pubDate`, `section` (a key of `SECTIONS`)
+- Optional: `updatedDate`, `heroImage` + `heroAlt` (a path under `public/`), `featured` (pinned on the homepage, newest wins), `draft` (dev only)
+- Dates are coerced with `z.coerce.date()`, so `"2026-12-06"` and `"Jul 08 2022"` both work. They are shown in UTC.
 - Unknown or missing required fields fail the build. Change the schema in `src/content.config.ts` first if you need a new field.
 - Use `.mdx` only when the post needs components or JSX.
 
