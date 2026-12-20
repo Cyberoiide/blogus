@@ -1,0 +1,20 @@
+---
+// One post in a list: title, date · section, one-line summary.
+import FormattedDate from "./FormattedDate.astro";
+import { SECTIONS } from "../consts";
+import type { Post } from "../lib/posts";
+
+interface Props {
+	post: Post;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, section, draft } = post.data;
+---
+
+<!-- the whole box is the link; only the title highlights, when the mouse is on it (see global.css) -->
+<a class="post-item" href={`/posts/${post.id}/`}>
+	<span class="post-title">{title}{draft && " (draft)"}</span>
+	<span class="meta"><FormattedDate date={pubDate} /> · {SECTIONS[section]}</span>
+	<span class="text">{description}</span>
+</a>

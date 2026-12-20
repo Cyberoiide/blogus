@@ -1,155 +1,201 @@
 /*
-  The CSS in this style tag is based off of Bear Blog's default CSS.
-  https://github.com/HermanMartinus/bearblog/blob/297026a877bc2ab2b3bdfbd6b9f7961c350917dd/templates/styles/blog/default.css
-  License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
- */
+  Blogus: one font everywhere, the plain "browser default" Times look.
+  The site ships its own copy (Tinos, a free Times New Roman clone with the same letter widths),
+  because the bare `serif` keyword is a different font on Mac, Windows, Linux and Android.
+*/
+
+@font-face { font-family: "Tinos"; src: url("/fonts/tinos.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Tinos"; font-style: italic; src: url("/fonts/tinos-italic.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Tinos"; font-weight: 700; src: url("/fonts/tinos-bold.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Tinos"; font-weight: 700; font-style: italic; src: url("/fonts/tinos-bold-italic.woff2") format("woff2"); font-display: swap; }
 
 :root {
-	--accent: #2337ff;
-	--accent-dark: #000d8a;
-	--black: 15, 18, 25;
-	--gray: 96, 115, 159;
-	--gray-light: 229, 233, 240;
-	--gray-dark: 34, 41, 57;
-	--gray-gradient: rgba(var(--gray-light), 50%), #fff;
-	--box-shadow:
-		0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%),
-		0 16px 32px rgba(var(--gray), 33%);
-}
-@font-face {
-	font-family: "Atkinson";
-	src: url("/fonts/atkinson-regular.woff") format("woff");
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-@font-face {
-	font-family: "Atkinson";
-	src: url("/fonts/atkinson-bold.woff") format("woff");
-	font-weight: 700;
-	font-style: normal;
-	font-display: swap;
-}
-body {
-	font-family: "Atkinson", sans-serif;
-	margin: 0;
-	padding: 0;
-	text-align: left;
-	background: linear-gradient(var(--gray-gradient)) no-repeat;
-	background-size: 100% 600px;
-	word-wrap: break-word;
-	overflow-wrap: break-word;
-	color: rgb(var(--gray-dark));
-	font-size: 20px;
-	line-height: 1.7;
-}
-main {
-	width: 720px;
-	max-width: calc(100% - 2em);
-	margin: auto;
-	padding: 3em 1em;
-}
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-	margin: 0 0 0.5rem 0;
-	color: rgb(var(--black));
-	line-height: 1.2;
-}
-h1 {
-	font-size: 3.052em;
-}
-h2 {
-	font-size: 2.441em;
-}
-h3 {
-	font-size: 1.953em;
-}
-h4 {
-	font-size: 1.563em;
-}
-h5 {
-	font-size: 1.25em;
-}
-strong,
-b {
-	font-weight: 700;
-}
-a {
-	color: var(--accent);
-}
-a:hover {
-	color: var(--accent);
-}
-p {
-	margin-bottom: 1em;
-}
-.prose p {
-	margin-bottom: 2em;
-}
-textarea {
-	width: 100%;
-	font-size: 16px;
-}
-input {
-	font-size: 16px;
-}
-table {
-	width: 100%;
-}
-img {
-	max-width: 100%;
-	height: auto;
-	border-radius: 8px;
-}
-code {
-	padding: 2px 5px;
-	background-color: rgb(var(--gray-light));
-	border-radius: 2px;
-}
-pre {
-	padding: 1.5em;
-	border-radius: 8px;
-}
-pre > code {
-	all: unset;
-}
-blockquote {
-	border-left: 4px solid var(--accent);
-	padding: 0 0 0 20px;
-	margin: 0px;
-	font-size: 1.333em;
-}
-hr {
-	border: none;
-	border-top: 1px solid rgb(var(--gray-light));
-}
-@media (max-width: 720px) {
-	body {
-		font-size: 18px;
-	}
-	main {
-		padding: 1em;
-	}
+	--ink: #000;
+	--paper: #fff;
+	--font: "Tinos", "Times New Roman", Times, serif;
+	--page: 960px; /* content width on big screens */
+	--gutter: 24px; /* side margin on small screens */
 }
 
-.sr-only {
-	border: 0;
-	padding: 0;
-	margin: 0;
-	position: absolute !important;
-	height: 1px;
-	width: 1px;
-	overflow: hidden;
-	/* IE6, IE7 - a 0 height clip, off to the bottom right of the visible 1px box */
-	clip: rect(1px 1px 1px 1px);
-	/* maybe deprecated but we need to support legacy browsers */
-	clip: rect(1px, 1px, 1px, 1px);
-	/* modern browsers, clip-path works inwards from each corner */
-	clip-path: inset(50%);
-	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
-	white-space: nowrap;
+/* Night theme. The script in BaseHead.astro sets data-theme on <html> before the page draws:
+   the visitor's choice from the nav toggle, or their system setting the first time.
+   Every colour on the site is --ink or --paper, so swapping these two is the whole theme. */
+:root { color-scheme: light; } /* native scrollbars follow the theme */
+:root[data-theme="dark"] {
+	--ink: #e6e1d3;   /* warm off-white, like a phosphor screen */
+	--paper: #12151c; /* blue-black night */
+	color-scheme: dark;
 }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--paper); color: var(--ink); }
+
+body {
+	margin: 0;
+	font: 15px/24px var(--font);
+	/* nav, main, footer stacked: main grows so the footer sits at the bottom even on short pages */
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	min-height: 100svh;
+}
+body > main { flex: 1 0 auto; }
+
+h1, h2, h3, h4 { font-weight: normal; margin: 0; }
+p, ul, ol, figure { margin: 0; }
+ul.posts, ul.links { list-style: none; padding: 0; }
+a { color: inherit; }
+img { max-width: 100%; height: auto; }
+img[src*="-8bit"] { image-rendering: pixelated; } /* made by npm run retro: keep the pixels square */
+:focus-visible { outline: 1px dotted var(--ink); outline-offset: 1px; }
+::selection { background: var(--ink); color: var(--paper); }
+
+/* ---- type helpers ---------------------------------------------------- */
+.text { font: 15px/24px var(--font); }
+.text i { font-style: italic; }
+.more { font: 16px/22px var(--font); text-decoration: none; }
+.meta { font: 12px/16px var(--font); }
+.label { font: 11px/14px var(--font); letter-spacing: 0.08em; text-transform: uppercase; }
+.name { font: 40px/46px var(--font); }
+
+/* ---- page frame ------------------------------------------------------ */
+.wrap { width: min(var(--page), 100% - 2 * var(--gutter)); margin: 0 auto; }
+
+.nav {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	height: 24px;
+	padding: 0 max(var(--gutter), (100% - var(--page)) / 2);
+	background: var(--paper);
+	border-bottom: 1px solid var(--ink);
+	font: 14px/23px var(--font);
+}
+.nav a { display: block; padding: 0 12px; text-decoration: none; }
+.nav .nav-home { justify-self: start; padding: 0 4px; margin-left: -4px; }
+.nav-links { display: flex; }
+.theme-toggle { justify-self: end; margin-right: -12px; padding: 0 12px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.nav a:hover, .nav a[aria-current], .theme-toggle:hover { background: var(--ink); color: var(--paper); }
+/* the button names the theme you switch to */
+.theme-toggle .day, [data-theme="dark"] .theme-toggle .night { display: none; }
+[data-theme="dark"] .theme-toggle .day { display: inline; }
+
+.footer {
+	display: flex;
+	justify-content: space-between;
+	width: min(var(--page), 100% - 2 * var(--gutter));
+	margin: 32px auto 48px;
+	padding-top: 9px;
+	border-top: 1px solid var(--ink);
+	font: 12px/16px var(--font);
+}
+.footer-links { display: flex; gap: 12px; }
+.footer a { text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+
+/* ---- masthead: big name, tagline, date, double rule ------------------ */
+.masthead {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	align-items: end;
+	row-gap: 8px;
+	margin-top: 40px;
+	padding-bottom: 12px;
+	border-bottom: 3px double var(--ink);
+}
+.masthead .name { grid-column: 1 / -1; }
+.masthead .meta { padding-bottom: 2px; }
+
+/* ---- homepage: two columns that end on the same line ----------------- */
+.home {
+	display: grid;
+	grid-template-columns: 480px 402px;
+	justify-content: space-between;
+	margin-top: 24px;
+}
+.home .label { margin-bottom: 11px; }
+.home aside .text { margin-top: 14px; }
+/* small face next to the bio; the big photo lives on /about/ */
+.about-card { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: start; }
+.home aside .about-card .text { margin-top: 0; }
+.about-card .text a { text-decoration: underline; white-space: nowrap; }
+.home aside .links { margin-top: 16px; }
+.links a { text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+
+.featured { padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--ink); }
+
+.list-head { display: flex; justify-content: space-between; align-items: baseline; }
+
+/* ---- post lists ------------------------------------------------------ */
+.posts > li { padding: 0 0 16px; margin-bottom: 16px; border-bottom: 1px dotted var(--ink); }
+.post-item { display: flex; flex-direction: column; gap: 4px; text-decoration: none; }
+.post-title { font: 16px/22px var(--font); }
+.post-title a { text-decoration: none; }
+.post-item .post-title:hover, .post-title a:hover { background: var(--ink); color: var(--paper); }
+.post-item .post-title { align-self: start; }
+
+.filter { display: flex; }
+.filter a { padding: 0 6px; line-height: 18px; text-decoration: none; }
+.filter a:hover, .filter a[aria-current] { background: var(--ink); color: var(--paper); }
+
+.photo { display: block; border: 1px solid var(--ink); box-shadow: 1px 1px 0 var(--ink); }
+
+/* ---- reading column: posts and Markdown pages ------------------------ */
+.column { width: min(600px, 100%); margin: 48px auto 0; }
+.column > .title { font: 30px/38px var(--font); }
+.column > .masthead { margin-top: 0; margin-bottom: 24px; }
+.column > .list-head { margin-bottom: 16px; }
+.byline { margin: 6px 0 16px 1px; }
+.byline a { text-decoration: none; }
+.byline a:hover { text-decoration: underline; }
+.column > .photo { width: 100%; margin-bottom: 16px; }
+.column > hr { margin: 8px 0 6px; }
+.project .meta { margin: 4px 0 6px; }
+.project .prose { margin-top: 8px; }
+
+hr { border: 0; border-top: 1px solid var(--ink); }
+
+.prose p, .prose ul, .prose ol, .prose pre, .prose blockquote, .prose figure, .prose table { margin: 0 0 16px; }
+.prose h2 { font: 18px/24px var(--font); margin: 32px 0 12px; }
+.prose h3 { font: 15px/24px var(--font); font-style: italic; margin: 16px 0 8px; }
+.prose a { text-decoration: underline; }
+.prose a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+.prose ul, .prose ol { padding-left: 20px; }
+.prose img { display: block; width: 100%; border: 1px solid var(--ink); margin: 0 0 16px; }
+.prose blockquote { margin-left: 0; padding-left: 12px; border-left: 2px solid var(--ink); font-style: italic; }
+.prose code { font: 14px/20px var(--font); }
+.prose pre { padding: 8px; border: 1px solid var(--ink); box-shadow: 1px 1px 0 var(--ink); overflow-x: auto; }
+.prose table { border-collapse: collapse; }
+.prose th, .prose td { border: 1px solid var(--ink); padding: 2px 6px; text-align: left; }
+
+/* ---- small screens: one column --------------------------------------- */
+@media (max-width: 1007px) {
+	.home { grid-template-columns: minmax(0, 480px); justify-content: center; row-gap: 32px; }
+	.masthead { width: min(480px, 100%); margin-inline: auto; }
+}
+@media (max-width: 560px) {
+	.nav { grid-template-columns: auto 1fr auto; }
+	.nav-links { justify-self: end; }
+	.nav a, .theme-toggle { padding: 0 6px; }
+	.theme-toggle { margin-right: -6px; }
+	.masthead .meta { display: none; }
+}
+@media (max-width: 400px) {
+	/* name, 3 links and the toggle only just fit: tighter spacing, and the name never wraps */
+	.nav { padding: 0 12px; }
+	.nav a, .theme-toggle { padding: 0 4px; }
+	.nav .nav-home { white-space: nowrap; margin-left: -4px; }
+	.theme-toggle { margin-right: -4px; }
+}
+@media (max-width: 350px) {
+	/* shortcut: the name link is hidden on the smallest phones (320 px); the masthead still shows it on the homepage */
+	.nav .nav-home { display: none; }
+	.nav { grid-template-columns: 1fr auto; }
+}
+
+.prose strong, .prose b { font-weight: 700; }
