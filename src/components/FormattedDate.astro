@@ -1,17 +1,18 @@
 ---
+// "Sat, Nov 28, 2026" by default, "Saturday, November 28, 2026" with long.
 interface Props {
 	date: Date;
+	long?: boolean;
 }
 
-const { date } = Astro.props;
+const { date, long = false } = Astro.props;
+const text = date.toLocaleDateString("en-US", {
+	weekday: long ? "long" : "short",
+	year: "numeric",
+	month: long ? "long" : "short",
+	day: "numeric",
+	timeZone: "UTC", // frontmatter dates are UTC midnight; don't let the build machine shift them a day
+});
 ---
 
-<time datetime={date.toISOString()}>
-	{
-		date.toLocaleDateString('en-us', {
-			year: 'numeric',
-			month: 'short',
-			day: 'numeric',
-		})
-	}
-</time>
+<time datetime={date.toISOString()}>{text}</time>

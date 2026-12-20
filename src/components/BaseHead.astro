@@ -1,7 +1,6 @@
 ---
-// Import the global.css file here so that it is included on
-// all pages through the use of the <BaseHead /> component.
-import '../styles/global.css';
+// <head> tags shared by every page: CSS, fonts, SEO and social previews.
+import "../styles/global.css";
 
 interface Props {
 	title: string;
@@ -10,36 +9,42 @@ interface Props {
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-
-const { title, description, image = '/blog-placeholder-1.jpg' } = Astro.props;
+const { title, description, image = "/images/me.jpg" } = Astro.props;
 ---
 
-<!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="alternate" type="application/rss+xml" title="Clément Bosle" href="/rss.xml" />
 <meta name="generator" content={Astro.generator} />
 
-<!-- Font preloads -->
-<link rel="preload" href="/fonts/atkinson-regular.woff" as="font" type="font/woff" crossorigin />
-<link rel="preload" href="/fonts/atkinson-bold.woff" as="font" type="font/woff" crossorigin />
+<!-- Day/night theme. Runs before the page draws, so a night visitor never sees a white flash.
+     Remembers the toggle choice in localStorage; with no choice yet, follows the system setting. -->
+<script is:inline>
+	const root = document.documentElement;
+	let saved = null;
+	try { saved = localStorage.getItem("theme"); } catch {} // storage can be blocked (private mode)
+	root.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+	document.addEventListener("click", (event) => {
+		if (!event.target.closest(".theme-toggle")) return;
+		root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+		try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+	});
+</script>
 
-<!-- Canonical URL -->
+<link rel="preload" href="/fonts/tinos.woff2" as="font" type="font/woff2" crossorigin />
+
 <link rel="canonical" href={canonicalURL} />
-
-<!-- Primary Meta Tags -->
 <title>{title}</title>
 <meta name="title" content={title} />
 <meta name="description" content={description} />
 
-<!-- Open Graph / Facebook -->
 <meta property="og:type" content="website" />
 <meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={new URL(image, Astro.url)} />
 
-<!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:url" content={Astro.url} />
 <meta property="twitter:title" content={title} />

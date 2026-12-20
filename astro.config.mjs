@@ -7,8 +7,10 @@ import cloudflare from "@astrojs/cloudflare";
 
 // https://astro.build/config
 export default defineConfig({
-	site: "https://example.com",
+	site: "https://blogus.clement-bosle-dev.workers.dev",
 	integrations: [mdx(), sitemap()],
+	// 1-bit look: code blocks stay black on white, no syntax colours
+	markdown: { syntaxHighlight: false },
 	adapter: cloudflare({
 		platformProxy: {
 			enabled: true,

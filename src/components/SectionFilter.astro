@@ -1,0 +1,21 @@
+---
+// "All Life Dev DevOps Finds" links. `current` is the active section key, or undefined for All.
+import { SECTIONS, type Section } from "../consts";
+
+interface Props {
+	current?: Section;
+}
+
+const { current } = Astro.props;
+---
+
+<nav class="filter meta" aria-label="Sections">
+	<a href="/writings/" aria-current={current ? undefined : "page"}>All</a>
+	{
+		Object.entries(SECTIONS).map(([key, label]) => (
+			<a href={`/writings/${key}/`} aria-current={key === current ? "page" : undefined}>
+				{label}
+			</a>
+		))
+	}
+</nav>
