@@ -12,6 +12,7 @@ const { title, description, pubDate, updatedDate, section, heroImage, heroAlt } 
 
 <Base {title} {description} image={heroImage}>
 	<article class="column">
+		<a class="post-back" href="/writings/">← Writings</a>
 		<h1 class="title">{title}</h1>
 		<p class="meta byline">
 			<FormattedDate date={pubDate} long /> · <a href={`/writings/${section}/`}>{SECTIONS[section]}</a>
@@ -21,7 +22,5 @@ const { title, description, pubDate, updatedDate, section, heroImage, heroAlt } 
 		<div class="prose">
 			<slot />
 		</div>
-		<hr />
-		<a class="more" href="/writings/">All posts…</a>
 	</article>
 </Base>
