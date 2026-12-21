@@ -3,7 +3,7 @@ title: "Why I'm starting to write again"
 description: "A little look back outside the AI era"
 pubDate: "2026-12-07"
 section: life
-draft: true
+draft: false
 ---
 
 I'm gonna write a little bit about what I was thinking on life, but especially in my job and my role as a DevOps engineer. 
