@@ -90,6 +90,7 @@ Keep the originals in `photos/`. That folder is not published, so you can make t
 - `src/lib/posts.ts` has `getPosts()`: every post, newest first, with drafts left out of the live site. Use it instead of `getCollection("blog")`.
 - `src/pages/writings/[...section].astro` is one file that makes `/writings/` and every `/writings/<section>/` page.
 - `src/pages/posts/[...slug].astro` makes one page per post.
+- `src/layouts/Post.astro` puts the `← Writings` link to `/writings/` above the post title so readers can return to the index. The article ends after the post body. `src/styles/global.css` gives the link an 8 px gap below it.
 - Font: Tinos for everything (`--font` in `global.css`, files in `public/fonts/`). It is a free copy of Times New Roman. The site ships it so every visitor sees the same letters; the bare `serif` keyword would be a different font on each system.
 
 ## Ship it
