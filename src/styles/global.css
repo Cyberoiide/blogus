@@ -147,6 +147,7 @@ img[src*="-8bit"] { image-rendering: pixelated; } /* made by npm run retro: keep
 
 /* ---- reading column: posts and Markdown pages ------------------------ */
 .column { width: min(600px, 100%); margin: 48px auto 0; }
+.column > .post-back { display: inline-block; margin-bottom: 8px; font: 16px/22px var(--font); }
 .column > .title { font: 30px/38px var(--font); }
 .column > .masthead { margin-top: 0; margin-bottom: 24px; }
 .column > .list-head { margin-bottom: 16px; }
@@ -154,7 +155,6 @@ img[src*="-8bit"] { image-rendering: pixelated; } /* made by npm run retro: keep
 .byline a { text-decoration: none; }
 .byline a:hover { text-decoration: underline; }
 .column > .photo { width: 100%; margin-bottom: 16px; }
-.column > hr { margin: 8px 0 6px; }
 .project .meta { margin: 4px 0 6px; }
 .project .prose { margin-top: 8px; }
 
