@@ -45,7 +45,7 @@ Create `src/content/blog/<slug>.md`:
 title: "Post title"
 description: "One-line summary"
 pubDate: "2026-12-06"
-section: devops
+section: tech
 ---
 
 Post body in Markdown.

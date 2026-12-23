@@ -1,7 +1,7 @@
 // Site-wide settings. Edit these and every page picks them up.
 
 export const SITE_TITLE = "Clément Bosle";
-export const SITE_DESCRIPTION = "Notes on DevOps, code and life.";
+export const SITE_DESCRIPTION = "Notes on tech, life, and things that I find cool.";
 
 // Top navigation, in order. `href` must match a page in src/pages/.
 export const NAV = [
@@ -14,8 +14,7 @@ export const NAV = [
 // Adding one here also adds its filter and its /writings/<key>/ page.
 export const SECTIONS = {
 	life: "Life",
-	dev: "Dev",
-	devops: "DevOps",
+	tech: "Tech",
 	finds: "Finds",
 } as const;
 

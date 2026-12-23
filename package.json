@@ -1,6 +1,6 @@
 {
 	"name": "blogus",
-	"description": "Clément Bosle's blog: notes on DevOps, code and life.",
+	"description": "Clément Bosle's blog: notes on tech, life, and things that I find cool.",
 	"cloudflare": {
 		"label": "Astro Framework Starter",
 		"products": [
