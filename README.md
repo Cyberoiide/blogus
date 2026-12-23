@@ -39,7 +39,7 @@ Every file in `src/pages/` is a URL: `about.md` is `/about/`, and `projects.astr
    title: "My post"
    description: "One line, shown in lists and in link previews."
    pubDate: "2026-12-06"
-   section: dev          # life, dev, devops or finds (from SECTIONS in src/consts.ts)
+   section: dev          # life, tech or finds (from SECTIONS in src/consts.ts)
    draft: true           # visible in npm run dev only; delete this line to publish
    ---
 
