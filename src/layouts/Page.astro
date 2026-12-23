@@ -4,17 +4,22 @@
 import Base from "./Base.astro";
 
 interface Props {
-	frontmatter: { title: string; description?: string };
+    frontmatter: { title: string; description?: string };
 }
 
 const { title, description } = Astro.props.frontmatter;
 ---
 
 <Base {title} {description}>
-	<article class="column">
-		<h1 class="title">{title}</h1>
-		<div class="prose">
-			<slot />
-		</div>
-	</article>
+    <article class="column">
+        <header class="masthead">
+            <h1 class="name">{title}</h1>
+            <p class="text">
+                <i>A few things about me</i>
+            </p>
+        </header>
+        <div class="prose">
+            <slot />
+        </div>
+    </article>
 </Base>
