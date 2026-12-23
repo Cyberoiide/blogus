@@ -79,7 +79,7 @@ What his writing does:
 
 What he doesn't write: marketing tone, "journey", "game-changer", a polished lesson at the end of each paragraph, a listicle where a personal post should be, emojis, curly quotes, em dashes. He doesn't sound surer than he is.
 
-**Spelling.** Fix plain typos ("developped", "throught", "exept") and words that are clearly wrong ("products are my company" for "products at my company"). Keep his phrasing and his French-flavoured sentence shapes when they read fine ("I feel a little bit confused", "everything that I've learned until now"). Never add typos or broken grammar to fake his voice.
+**Spelling.** Fix plain typos ("developped", "throught", "exept") and words that are clearly wrong ("products are my company" for "products at my company"). Keep his phrasing and his French-flavoured sentence shapes when they read fine ("I feel a little bit confused", "the struggle to learn"). Never add typos or broken grammar to fake his voice.
 
 **Content stays his.** Don't add anecdotes, people, numbers or opinions he didn't write. His tech lead, the hundreds of dollars of API usage, the 30 tickets in parallel are stories from his samples: use them for style only, never as content in another piece.
 
@@ -230,7 +230,7 @@ When consecutive sentences repeat the subject mechanically, combine them or begi
 
 When dashes repeatedly join clauses, make the relationship clear with words or punctuation. Leave quotations untouched. Apply the same judgment to spaced dashes and double hyphens used as dashes.
 
-In Clément's prose, never write an em dash or an en dash as a dash. Where a pause is deliberate, use his spaced hyphen (` - `); otherwise use a comma, parentheses or a new sentence.
+In Clément's prose, never write an em dash or an en dash as a dash. Where a pause is deliberate, use his spaced hyphen (a hyphen with a space on each side); otherwise use a comma, parentheses or a new sentence.
 
 Keep hyphens and dashes in code, commands, paths, URLs, numeric ranges, and established notation such as 20–25 °C, 7–2, and pp. 12–18.
 
