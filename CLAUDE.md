@@ -33,6 +33,7 @@ No test suite or linter. Node >= 22.
 - `scripts/retro-image.mjs` (`npm run retro -- <img> [width]`): optional 8-bit Mac palette + Floyd-Steinberg, writes `public/images/<name>-8bit.png` (300 px = the 600 px post column at 2x). `-8bit` in a filename turns on `image-rendering: pixelated`; other photos are plain JPGs.
 - `photos/`: original photos (not published). `public/`: static files (`images/`, `fonts/`, favicon).
 - `concepts/`: the design mockups this look came from (local only, gitignored)
+- `.claude/skills/humanizer/`: `/humanizer`, a fork of blader/humanizer that rewrites prose in the owner's voice (section "Clément's voice"). Use it on posts and pages; update that section when his newer posts show a habit it misses.
 - `astro.config.mjs`: MDX, sitemap, Cloudflare adapter, `site` = the workers.dev URL, syntax highlighting off (1-bit code blocks)
 - `wrangler.json`: Worker config; serves `./dist` as static assets
 

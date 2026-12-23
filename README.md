@@ -53,6 +53,8 @@ Every file in `src/pages/` is a URL: `about.md` is `/about/`, and `projects.astr
 
 If a field is missing or misspelled, `npm run dev` shows an error naming the field. The rules live in `src/content.config.ts`.
 
+To make a draft sound like you, run `/humanizer` in Claude Code from this repo and give it the post. It is a fork of [blader/humanizer](https://github.com/blader/humanizer) that writes in your voice, learned from the About page and "Why I'm starting to write again". Change how you sound in `.claude/skills/humanizer/SKILL.md`, section "Clément's voice".
+
 ## Add a photo
 
 Put a JPG in `public/images/` and use it in a post: `![The tram up to Alfama](/images/lisbon.jpg)`.
